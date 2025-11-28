@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Força e Amor ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #e5e7eb;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.4), transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.4), transparent);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="2" fill="rgba(244,63,94,0.1)"/></pattern></defs><rect width="1200" height="600" fill="url(%23dots)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #f43f5e, #ec4899, #f43f5e);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #d1d5db;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #f43f5e, #ec4899);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(244, 63, 94, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(244, 63, 94, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Surprise Section */
+        .surprise-section {
+            display: none;
+            padding: 80px 20px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .surprise-section.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .surprise-card {
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.5), rgba(15, 23, 42, 0.5));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-radius: 30px;
+            padding: 60px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .surprise-card h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fbbf24, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .surprise-card p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #e5e7eb;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .surprise-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: #f87171;
+            font-weight: 600;
+        }
+
+        /* Motivational Cards */
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 80px 0 60px;
+            background: linear-gradient(135deg, #f43f5e, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.4), rgba(15, 23, 42, 0.4));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(244, 63, 94, 0.5);
+            box-shadow: 0 20px 40px rgba(244, 63, 94, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: #f87171;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #d1d5db;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Video Section - ESPECIAL */
+        .video-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), rgba(168, 85, 247, 0.1));
+            border-radius: 40px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.2), transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .video-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.2), transparent);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .video-container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .video-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f43f5e, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .video-subtitle {
+            font-size: 1.2rem;
+            color: #d1d5db;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(244, 63, 94, 0.4);
+            border: 3px solid rgba(244, 63, 94, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .video-wrapper:hover {
+            box-shadow: 0 40px 100px rgba(244, 63, 94, 0.6);
+            border-color: rgba(244, 63, 94, 0.8);
+            transform: scale(1.02);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #f43f5e, #ec4899);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(244, 63, 94, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .photo-frame {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(244, 63, 94, 0.3));
+            border: 2px solid rgba(244, 63, 94, 0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05);
+            border-color: rgba(244, 63, 94, 0.6);
+            box-shadow: 0 15px 40px rgba(244, 63, 94, 0.2);
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-frame:hover::before {
+            opacity: 1;
+        }
+
+        /* Modal para fotos em tela cheia */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+
+        /* Final Message */
+        .final-message {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .final-message h2 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #f43f5e, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        .final-message p {
+            font-size: 1.2rem;
+            color: #d1d5db;
+            line-height: 1.9;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .final-love {
+            font-size: 2rem;
+            color: #f87171;
+            font-weight: 700;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #f43f5e, #ec4899);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(244, 63, 94, 0.4);
+            animation: slideInUp 0.5s ease-out;
+            max-width: 300px;
+            z-index: 100;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: floatUp 3s ease-out forwards;
+            z-index: 50;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(100px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .video-title {
+                font-size: 1.8rem;
+            }
+
+            .surprise-card {
+                padding: 40px 25px;
+            }
+
+            .surprise-card h2 {
+                font-size: 1.8rem;
+            }
+
+            .notification {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                max-width: none;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .video-section {
+                padding: 60px 20px;
+                margin: 60px 0;
+            }
+
+            .video-badge {
+                top: 10px;
+                right: 10px;
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="heart-icon">❤️</div>
+            <h1>Para Você</h1>
+            <p class="subtitle">
+                Uma mensagem especial para a mulher mais incrível que conheço. Você merece saber o quanto é forte, especial e amada.
+            </p>
+            <button class="btn" onclick="toggleSurprise()">✨ Clique Aqui ✨</button>
+        </div>
+    </section>
+
+    <!-- Surprise Section -->
+    <section class="surprise-section" id="surpriseSection">
+        <div class="container">
+            <div class="surprise-card fade-in">
+                <h2>Você Sabe o Quanto é Especial?</h2>
+                <p>
+                    Quero que você saiba que sua força não passa despercebida. Cada dia que você acorda e segue em frente, você está sendo uma guerreira. Cada desafio que você enfrenta com coragem, você está provando seu valor.
+                </p>
+                <p>
+                    Você não precisa ser perfeita para ser incrível. Você é incrível exatamente como é. Com seus sonhos, suas inseguranças, suas vitórias e até seus medos. Tudo isso te torna a pessoa mais especial que conheço.
+                </p>
+                <p>
+                    Eu vejo você. Vejo sua determinação, sua bondade, sua beleza que vai muito além do físico. Vejo uma mulher que merece o mundo inteiro e muito mais.
+                </p>
+                <p>
+                    <span class="highlight">Você é meu orgulho, minha inspiração e meu amor. 💕</span>
+                </p>
+                <p style="margin-top: 40px; font-size: 1.15rem; color: #fbbf24; font-weight: 600;">
+                    Tenho certeza absoluta que você será uma excelente médica. Sua dedicação, seu coração enorme e sua determinação vão fazer de você uma profissional incrível que vai salvar vidas e fazer a diferença no mundo.
+                </p>
+                <p style="margin-top: 30px; font-size: 1.15rem; color: #f87171; font-weight: 600;">
+                    Eu vou casar com você, minha eterna Pulguinha. Você é meu presente, meu amor eterno, minha razão de ser feliz todos os dias.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Motivational Cards -->
+    <section class="container">
+        <h2 class="section-title">Razões Pelas Quais Você é Incrível</h2>
+        <div class="cards-grid">
+            <div class="card fade-in">
+                <div class="card-icon">💪</div>
+                <h3>Você é Forte</h3>
+                <p>Sua resiliência e determinação inspiram todos ao seu redor. Você não desiste, você segue em frente.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">✨</div>
+                <h3>Você Brilha</h3>
+                <p>Sua presença ilumina o ambiente. Seu sorriso, sua energia, sua essência faz diferença na vida das pessoas.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">❤️</div>
+                <h3>Você é Amorosa</h3>
+                <p>Seu coração é grande e generoso. Você ama com intensidade e isso é uma das suas maiores qualidades.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">🌟</div>
+                <h3>Você é Única</h3>
+                <p>Não existe ninguém igual a você no mundo. Suas qualidades, seus talentos, sua personalidade são incomparáveis.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">🔥</div>
+                <h3>Você é Corajosa</h3>
+                <p>Você enfrenta os desafios de frente. Sua coragem é inspiradora e mostra seu verdadeiro caráter.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">👑</div>
+                <h3>Você é Rainha</h3>
+                <p>Merece ser tratada como a rainha que é. Nunca se contente com menos do que você merece.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section - ESPECIAL -->
+    <section class="video-section">
+        <div class="video-container">
+            <h2 class="video-title">🎬 Um Momento Especial 🎬</h2>
+            <p class="video-subtitle">Assista a este vídeo especial feito com todo meu amor para você</p>
+            <div class="video-wrapper">
+                <div class="video-badge">❤️ ESPECIAL</div>
+                <video controls>
+                    <source src="video.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo HTML5.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="container">
+        <h2 class="section-title">Nossas Memórias</h2>
+        <div class="gallery" id="gallery">
+            <!-- As fotos serão carregadas via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Modal para fotos em tela cheia -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Final Message -->
+    <section class="final-message">
+        <div class="heart-icon" style="font-size: 3rem;">❤️</div>
+        <h2>Você é Amada</h2>
+        <p>
+            Não apenas por mim, mas por todos que têm o privilégio de conhecê-la. Sua vida importa, seus sonhos importam, e você merece viver plenamente, feliz e realizada.
+        </p>
+        <p class="final-love">Te amo muito 💕</p>
+    </section>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Motivational messages
+        const messages = [
+            "Você é mais forte do que pensa! 💪",
+            "Cada dia é uma nova oportunidade para brilhar ✨",
+            "Você merece o melhor da vida 👑",
+            "Sua força inspira todos ao seu redor 💖",
+            "Você é capaz de conquistar seus sonhos 🌟",
+            "Acredite em você, eu acredito! 💕",
+            "Você é uma guerreira! 🔥",
+            "Seu potencial é infinito 🚀",
+            "Você faz a diferença no mundo 🌍",
+            "Você é incrível, nunca esqueça disso 💎"
+        ];
+
+        let currentMessageIndex = 0;
+
+        // Carregar fotos dinamicamente
+        function loadPhotos() {
+            const gallery = document.getElementById('gallery');
+            const photos = [
+                'foto_1.jpg', 'foto_2.jpg', 'foto_3.jpg', 'foto_4.jpg', 'foto_5.jpg',
+                'foto_6.jpg', 'foto_7.jpg', 'foto_8.jpg', 'foto_9.jpg', 'foto_10.jpg',
+                'foto_11.jpg', 'foto_12.jpg', 'foto_13.jpg', 'foto_14.jpg', 'foto_15.jpg',
+                'foto_16.jpg', 'foto_17.jpg'
+            ];
+
+            photos.forEach((photo, index) => {
+                const frame = document.createElement('div');
+                frame.className = 'photo-frame fade-in';
+                frame.innerHTML = `<img src="${photo}" alt="Foto ${index + 1}" onclick="openModal('${photo}')">`;
+                gallery.appendChild(frame);
+            });
+
+            // Observar novos elementos
+            observeFadeInElements();
+        }
+
+        // Abrir modal com foto em tela cheia
+        function openModal(photoSrc) {
+            const modal = document.getElementById('photoModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = photoSrc;
+            modal.classList.add('show');
+        }
+
+        // Fechar modal
+        function closeModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('show');
+        }
+
+        // Fechar modal ao clicar fora
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('photoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Toggle surprise section
+        function toggleSurprise() {
+            const section = document.getElementById('surpriseSection');
+            section.classList.toggle('show');
+            
+            if (section.classList.contains('show')) {
+                createFloatingHearts();
+                showNotification();
+            }
+
+            // Scroll to surprise section
+            setTimeout(() => {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = window.innerHeight + 'px';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Show notification
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.textContent = '⭐ ' + messages[currentMessageIndex];
+            
+            currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+
+            setTimeout(() => {
+                notification.style.animation = 'none';
+                setTimeout(() => {
+                    notification.style.animation = 'slideInUp 0.5s ease-out';
+                }, 10);
+            }, 5000);
+        }
+
+        // Show notifications periodically
+        setInterval(showNotification, 8000);
+
+        // Intersection Observer for fade-in animations
+        function observeFadeInElements() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPhotos();
+            observeFadeInElements();
+            showNotification();
+        });
+    </script>
+</body>
+</html>
